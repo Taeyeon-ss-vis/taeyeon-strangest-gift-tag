@@ -30,6 +30,10 @@ class EntryTest(unittest.TestCase):
             self.assertGreaterEqual(len(entry), 1)
             self.assertLessEqual(len(entry), 120)
             self.assertTrue(entry.strip(), "entry must not be only whitespace")
+            self.assertTrue(text.endswith("\n"), "entry file ends with one newline")
+            self.assertFalse(text.endswith("\n\n"), "no blank line after the tag")
+            self.assertTrue(entry.startswith("To: "), "tag opens with a recipient")
+            self.assertIn(" From: ", entry, "tag names its sender")
             print(f"entry chars={len(entry)} bytes={len(entry.encode('utf-8'))}")
 
 
